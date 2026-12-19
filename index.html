@@ -280,7 +280,7 @@ footer a{color:var(--dim)}
       <h1 class="h1" id="h1" aria-label="先演每一句，再发出去。"><span class="l1">先演每一句，</span><br><span class="l2">再发出去。</span></h1>
       <p class="lead">对方原话一贴，事实与施压自动拆开，底线心里有数，最后一句由你拍板。从租房砍价到 Offer 谈薪，一个本地工作台全搞定。</p>
       <div class="ctas"><a class="pill" href="#run">开始第一局预演 <span>→</span></a><a class="ghost" href="#features">先看功能</a></div>
-      <div class="mini"><span>7 家模型预设</span><span>701 条测试 0 失败</span><span>0 个必需 API Key</span></div>
+      <div class="mini"><span>7 家模型预设</span><span>778 条测试 0 失败</span><span>0 个必需 API Key</span></div>
     </div>
     <div class="stage">
       <div class="win">
@@ -452,7 +452,9 @@ footer a{color:var(--dim)}
           <li><b>七家预设</b>：DeepSeek、智谱 GLM、月之暗面 Kimi、通义千问、OpenAI、本机 Ollama、自定义中转，地址和模型名自动填好</li>
           <li><b>Key 不出本机</b>：只写进 <code>.data/providers.json</code>（权限 600），接口只回 <code>sk-…1234</code> 这类掩码</li>
           <li><b>优先级</b>：界面启用 &gt; .env &gt; 内置默认，换坏了点回原来那家</li>
-          <li><b>按家记账</b>：调用次数与 token 按供应商分开记，设置面板里直接看</li>
+          <li><b>整个工作台换模型</b>：顶栏一枚钮，一次换全局，或只换这一个标签页（<code>x-wx-provider</code> 请求头），正在跑的会话不受影响</li>
+          <li><b>按家记账 · 折成钱</b>：调用次数、token 按供应商分开记，按单价表折算成 ¥，设置面板里直接看</li>
+          <li><b>并行对比</b>：同一句话同时问 2~4 家，各自设 temperature / maxTokens，并排看谁答得对</li>
         </ul>
         <div class="note"><b>不配 Key 也能用</b> — 0 个必需 API Key 这条没变，断网照样跑完一整局。</div>
       </div>
@@ -488,11 +490,11 @@ footer a{color:var(--dim)}
     <div class="rv" style="text-align:center"><div class="eyebrow">VERIFIABLE</div><h2 class="h2" style="margin-top:10px">评委可以当场核实的事</h2><p class="sub">没有虚构的用户证言，只有拉下来就能复现的事实</p></div>
     <div class="facts rv">
       <div class="fact"><b>0</b><span>个必需的外部 API Key</span><code>OPENAI_API_KEY 留空即离线</code></div>
-      <div class="fact"><b>701</b><span>条测试 0 失败 · 699 通过 / 2 跳过</span><code>npm run test:all</code></div>
+      <div class="fact"><b>778</b><span>条测试 0 失败 · 776 通过 / 2 跳过</span><code>npm run test:all</code></div>
       <div class="fact"><b>11 + 4</b><span>位专家 + 套确定性透镜</span><code>engine/expertRegistry.mjs</code></div>
       <div class="fact"><b>MIT</b><span>完整开源，赛期从零开发</span><code>git log --reverse</code></div>
     </div>
-    <p class="fine rv">npm run test:all → 701 条（699 通过 / 2 跳过，0 失败）· npm run lint → 10 项 0 失败（1 项可选跳过）</p>
+    <p class="fine rv">npm run test:all → 778 条（776 通过 / 2 跳过，0 失败）· npm run lint → 10 项 0 失败（1 项可选跳过）</p>
   </div>
 </section>
 

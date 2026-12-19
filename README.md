@@ -17,7 +17,7 @@ python -m http.server 8123
 
 页内数字全部取自主仓 `D:\Github\dealtable` 当次真实输出，不美化：
 
-- 测试：`npm run test:all` → tests 701 / pass 699 / fail 0 / skipped 2（5 个测试集：test / lenses / career / training / sdk）
+- 测试：`npm run test:all` → tests 778 / pass 776 / fail 0 / skipped 2（5 个测试集：test / lenses / career / training / sdk）
 - Lint：`npm run lint` → 10 项通过 / 0 失败 / 1 项跳过（`live_deploy` 可选）
 - 专家 11 位、透镜 4 套（来自 `engine/expertRegistry.mjs`、`modules/lenses/registry.mjs`）
 - 模型预设 7 家（`deepseek` / `zhipu` / `moonshot` / `qwen` / `openai` / `ollama` / `custom`，见 `modules/providers/store.mjs`）；key 存 `.data/providers.json`（600），接口只回掩码

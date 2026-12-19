@@ -117,6 +117,7 @@ section.blk{padding:130px 0}
 .pts li{position:relative;padding-left:20px;font-size:15px;color:#cfcbc3}
 .pts li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:99px;background:var(--accent);box-shadow:0 0 10px rgba(201,100,66,.7)}
 .pts b{color:var(--accent2);font-weight:600}
+.pts code,.note code,.hl code{font:12.5px var(--mono);color:var(--accent2);background:rgba(255,255,255,.05);padding:1.5px 6px;border-radius:5px;word-break:break-all}
 .note{margin-top:24px;padding:14px 18px;border-left:2px solid var(--accent);background:rgba(201,100,66,.06);font-size:14px;color:#b9b6ae;border-radius:0 8px 8px 0}
 .note b{color:#e5e5e5}
 .demo{border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:hidden}
@@ -165,6 +166,11 @@ section.blk{padding:130px 0}
 .sw i{width:44px;height:24px;border-radius:99px;background:#3a3835;position:relative;transition:background .3s}
 .sw i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:99px;background:#fff;transition:left .3s}
 .sw.on i{background:var(--accent)}.sw.on i:after{left:23px}
+.demo .shot{width:100%;display:block;border-top:1px solid var(--line)}
+.demo .cap{padding:12px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim2)}
+.mini{margin-top:24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--dim2)}
+.mini span{display:inline-flex;align-items:center;gap:7px}
+.mini span:before{content:"";width:5px;height:5px;border-radius:99px;background:var(--accent);opacity:.8}
 
 /* 场景卡 */
 .shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -260,7 +266,7 @@ footer a{color:var(--dim)}
 <nav class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 32 32"><path d="M8 24V8l8 9 8-9v16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>万象Matcher</a>
-    <div class="links"><a href="#features">功能</a><a href="#showcase">场景</a><a href="#run">运行</a><a href="#faq">常见问题</a></div>
+    <div class="links"><a href="#features">功能</a><a href="#models">模型</a><a href="#showcase">场景</a><a href="#run">运行</a><a href="#faq">常见问题</a></div>
     <a class="pill" href="#run">开始预演</a>
     <button class="burger" aria-label="打开菜单" onclick="location.hash='features'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -273,6 +279,7 @@ footer a{color:var(--dim)}
       <h1 class="h1" id="h1" aria-label="先演每一句，再发出去。"><span class="l1">先演每一句，</span><br><span class="l2">再发出去。</span></h1>
       <p class="lead">对方原话一贴，事实与施压自动拆开，底线心里有数，最后一句由你拍板。从租房砍价到 Offer 谈薪，一个本地工作台全搞定。</p>
       <div class="ctas"><a class="pill" href="#run">开始第一局预演 <span>→</span></a><a class="ghost" href="#features">先看功能</a></div>
+      <div class="mini"><span>7 家模型预设</span><span>701 条测试 0 失败</span><span>0 个必需 API Key</span></div>
     </div>
     <div class="stage">
       <div class="win">
@@ -430,6 +437,25 @@ footer a{color:var(--dim)}
         </div>
       </div>
     </div>
+    <div class="feat flip" id="models">
+      <div class="demo rv">
+        <div class="bar"><i></i><i></i><i></i><span>设置 → 模型 · 127.0.0.1:43999/studio/home.html</span></div>
+        <img class="shot" src="assets/models-panel.webp" width="960" height="852" alt="万象Matcher 设置面板「模型」区的真机截图：七个预设按钮（DeepSeek、智谱 GLM、月之暗面 Kimi、阿里通义千问、OpenAI、本机 Ollama、自定义 / 中转）、名称与接口地址输入框、API Key 只存本机的说明，以及「测试连接 / 保存并启用」按钮" loading="lazy">
+        <div class="cap">真机截图 · 设置面板里的「模型」区；key 输入框只显示 sk-... 占位，存进去后只回尾号</div>
+      </div>
+      <div class="copy rv">
+        <div class="num">06</div>
+        <h3>自带模型 · Key 只留本机</h3>
+        <div class="hl">七家预设点一下，粘上你自己的 Key 就能用——不改 .env，也不用重启。</div>
+        <ul class="pts">
+          <li><b>七家预设</b>：DeepSeek、智谱 GLM、月之暗面 Kimi、通义千问、OpenAI、本机 Ollama、自定义中转，地址和模型名自动填好</li>
+          <li><b>Key 不出本机</b>：只写进 <code>.data/providers.json</code>（权限 600），接口只回 <code>sk-…1234</code> 这类掩码</li>
+          <li><b>优先级</b>：界面启用 &gt; .env &gt; 内置默认，换坏了点回原来那家</li>
+          <li><b>按家记账</b>：调用次数与 token 按供应商分开记，设置面板里直接看</li>
+        </ul>
+        <div class="note"><b>不配 Key 也能用</b> — 0 个必需 API Key 这条没变，断网照样跑完一整局。</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -461,7 +487,7 @@ footer a{color:var(--dim)}
     <div class="rv" style="text-align:center"><div class="eyebrow">VERIFIABLE</div><h2 class="h2" style="margin-top:10px">评委可以当场核实的事</h2><p class="sub">没有虚构的用户证言，只有拉下来就能复现的事实</p></div>
     <div class="facts rv">
       <div class="fact"><b>0</b><span>个必需的外部 API Key</span><code>OPENAI_API_KEY 留空即离线</code></div>
-      <div class="fact"><b>600+</b><span>条自动化测试，0 失败</span><code>npm run test:all</code></div>
+      <div class="fact"><b>701</b><span>条测试 0 失败 · 699 通过 / 2 跳过</span><code>npm run test:all</code></div>
       <div class="fact"><b>11 + 4</b><span>位专家 + 套确定性透镜</span><code>engine/expertRegistry.mjs</code></div>
       <div class="fact"><b>MIT</b><span>完整开源，赛期从零开发</span><code>git log --reverse</code></div>
     </div>
@@ -480,11 +506,11 @@ footer a{color:var(--dim)}
         <a class="pill" href="https://gitee.com/mia03ther/dealtable">去 Gitee 拉代码</a>
       </div>
       <div class="plan">
-        <h3>接入大模型 <em>可选</em></h3><p>在 <code>.env</code> 填你自己的 OpenAI 兼容接口</p>
+        <h3>接入大模型 <em>可选</em></h3><p>在「设置 → 模型」挑一家预设，或直接在 <code>.env</code> 填</p>
         <div class="price"><div class="v" style="font-size:30px">你自己的 Key</div><code>OPENAI_BASE_URL=...
 OPENAI_API_KEY=...
 OPENAI_MODEL=...</code></div>
-        <ul class="ticks"><li>超时自动回落</li><li>Key 不进仓库</li><li>失败不影响离线</li><li>红线仍在本地</li></ul>
+        <ul class="ticks"><li>七家预设</li><li>Key 存本机 600</li><li>超时自动回落</li><li>失败不影响离线</li></ul>
         <a class="pill" href="#faq" style="background:#2b2927;box-shadow:none">先看常见问题</a>
       </div>
     </div>
@@ -585,7 +611,7 @@ document.querySelectorAll('#osTabs button').forEach(b=>b.onclick=()=>setOs(b.dat
 
 // FAQ
 const faqs=[
- ['需要 API Key 吗？','不需要，离线就能用','不填任何 Key，本地确定性引擎接管解析、估算、话术和红线审计，<b>断网也能完整跑通</b>。想接大模型，再在 .env 里填你自己的 OpenAI 兼容接口。'],
+ ['需要 API Key 吗？','不需要，离线就能用','不填任何 Key，本地确定性引擎接管解析、估算、话术和红线审计，<b>断网也能完整跑通</b>。想接大模型，在「设置 → 模型」挑一家（DeepSeek / 智谱 GLM / Kimi / 通义千问 / OpenAI / 本机 Ollama / 自定义中转）粘上自己的 Key 就行，<b>不用改 .env、不用重启</b>；界面启用的优先级高于 .env，Key 只留在本机 .data/providers.json。'],
  ['我的聊天记录会上传吗？','离线模式数据只在本机','离线模式下所有计算都在你的电脑上。只有你主动配置了在线模型，输入文本才会发送到<b>你自己配置的那个模型服务</b>。Key 不会进仓库。'],
  ['它会替我发消息或答应条件吗？','不会，最后一句由你发','它只给草稿。碰到你定的红线会停下来要你确认；<b>不替你签字、不替你发送、不编造你没说过的价格</b>。'],
  ['法条是 AI 编的吗？','只引用对题的条文','法条来自本地人工整理的条文库，并做主题校验：维修才引民法典第 712 条，格式条款才引消保法第 26 条；<b>没有对题的条文就不硬塞</b>。'],

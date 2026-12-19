@@ -267,7 +267,7 @@ footer a{color:var(--dim)}
 <nav class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 32 32"><path d="M8 24V8l8 9 8-9v16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>万象Matcher</a>
-    <div class="links"><a href="#features">功能</a><a href="#models">模型</a><a href="#showcase">场景</a><a href="#run">运行</a><a href="#faq">常见问题</a></div>
+    <div class="links"><a href="#features">功能</a><a href="#modes">模式</a><a href="#models">模型</a><a href="#mcp">MCP</a><a href="#showcase">场景</a><a href="#run">运行</a><a href="#faq">常见问题</a></div>
     <a class="pill" href="#run">开始预演</a>
     <button class="burger" aria-label="打开菜单" onclick="location.hash='features'"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -276,11 +276,11 @@ footer a{color:var(--dim)}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="tag"><b></b>租房 · Offer · 民宿 · 职场，重要对话先演一遍</div>
+      <div class="tag"><b></b>personal agent · 租房 · Offer · 民宿 · 职场，重要对话先演一遍</div>
       <h1 class="h1" id="h1" aria-label="先演每一句，再发出去。"><span class="l1">先演每一句，</span><br><span class="l2">再发出去。</span></h1>
-      <p class="lead">对方原话一贴，事实与施压自动拆开，底线心里有数，最后一句由你拍板。从租房砍价到 Offer 谈薪，一个本地工作台全搞定。</p>
+      <p class="lead">对方原话一贴，事实与施压自动拆开，底线心里有数，最后一句由你拍板。它不是聊天机器人，是一个 personal agent——记住你的底线，把局面替你算完，再等你点头。</p>
       <div class="ctas"><a class="pill" href="#run">开始第一局预演 <span>→</span></a><a class="ghost" href="#features">先看功能</a></div>
-      <div class="mini"><span>7 家模型预设</span><span>778 条测试 0 失败</span><span>0 个必需 API Key</span></div>
+      <div class="mini"><span>7 家模型预设</span><span>814 条测试 0 失败</span><span>0 个必需 API Key</span></div>
     </div>
     <div class="stage">
       <div class="win">
@@ -308,6 +308,23 @@ footer a{color:var(--dim)}
   <h3>你要面对的人和话，都在这里</h3>
   <div class="track"><div class="row" id="r1"></div></div>
   <div class="track"><div class="row rev" id="r2"></div></div>
+</section>
+
+<section class="blk" id="agent" style="background:#0e0d0c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="divider">PERSONAL AGENT</div>
+      <h2>聊天机器人等你说完，<br>它在你开口前就把局面算完。</h2>
+      <p>personal agent 不是「更会聊的机器人」，是替你干一件具体的事：这一局该怎么开口、哪句不能答应、对方哪句是施压。四样东西撑着这句话，每一样都能在你机器上验。</p>
+    </div>
+    <ul class="pts" style="max-width:820px">
+      <li><b>记得住</b>：总管存你的事实、底线与偏好，旧偏好按时间衰减——不会三年前的一句话永远压着你</li>
+      <li><b>算得清</b>：解析、估算、话术、红线全在本机跑，断网也出结果，不是「等云端回话」</li>
+      <li><b>换得动</b>：三档模式一句话切，模型按单价表和实测延迟来挑，理由当场给你</li>
+      <li><b>借得出</b>：MCP 把红线与透镜开成工具，Claude、Cursor 或你自己的 agent 都能请它裁一次</li>
+    </ul>
+    <div class="note"><b>一句话</b> — 一个常驻在你机器上的总管：记住你、算清这一局、把最后一句留给你。</div>
+  </div>
 </section>
 
 <section class="blk" id="features">
@@ -458,7 +475,65 @@ footer a{color:var(--dim)}
         </ul>
         <div class="note"><b>不配 Key 也能用</b> — 0 个必需 API Key 这条没变，断网照样跑完一整局。</div>
       </div>
+
+    <div class="feat" id="modes">
+      <div class="copy rv">
+        <div class="num">07</div>
+        <h3>三档模式 · 一句话切完</h3>
+        <div class="hl">赶时间的时候不用一家一家比：说清这次要「省」「稳」还是「强」，剩下由单价表和实测延迟算。</div>
+        <ul class="pts">
+          <li><b>省钱</b>：本机优先，云端只挑最便宜的；单价表里没有的模型不会被排到第一</li>
+          <li><b>均衡</b>：单价与上次试连的实测延迟各占一半，日常就用它</li>
+          <li><b>最强</b>：旗舰优先，贵一点也上</li>
+          <li><b>理由可见</b>：每档都回一句「这次挑了哪家、为什么」，不是黑箱</li>
+          <li><b>Ctrl+K</b>：一个输入框里切档、换本页模型、跳工作台，回车即生效</li>
+          <li><b>请求级覆盖</b>：<code>x-wx-mode</code> 只改这一条用哪档，服务器档案不动</li>
+        </ul>
+        <div class="note"><b>离线也成立</b> — 一家供应商都没配时，档位面板照旧打开并告诉你先去哪加。</div>
+      </div>
+      <div class="demo rv">
+        <div class="bar"><i></i><i></i><i></i><span>Ctrl+K · 命令面板</span></div>
+        <div class="dbody">
+          <div class="term">
+            <div class="d">› 省钱</div>
+            <div class="a">省钱 · 本机 &nbsp; 本机 qwen3:8b，0 元/百万 token，不出网</div>
+            <div class="d">› 最强</div>
+            <div class="a">最强 · 旗舰 &nbsp; 旗舰档 · 实测 120ms · 9 元/百万</div>
+            <div class="d">› /model</div>
+            <div class="c">已切到「省钱 · 本机」 · 全局生效</div>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <div class="feat flip" id="mcp">
+      <div class="demo rv">
+        <div class="bar"><i></i><i></i><i></i><span>POST /mcp · JSON-RPC 2.0 · 2025-06-18</span></div>
+        <div class="dbody">
+          <div class="term">
+            <div class="d">→ tools/call redline_audit</div>
+            <div class="d">&nbsp;&nbsp;{ draft: "4800 我接受，押二付一" }</div>
+            <div class="c">← safeToSend: false</div>
+            <div class="c">← violations: [「绝不接受押二付一」]</div>
+            <div class="d">→ tools/call model_mode_set {"mode":"thrift"}</div>
+            <div class="c">← 已切到 省钱 · 本机</div>
+          </div>
+        </div>
+      </div>
+      <div class="copy rv">
+        <div class="num">08</div>
+        <h3>MCP 出口 · 把裁判组借出去</h3>
+        <div class="hl">这个总管不独占自己：Claude Desktop、Cursor、你自己的 agent 都能请它裁一次。</div>
+        <ul class="pts">
+          <li><b>十个工具</b>：红线编译 / 审计、透镜、场景、专家、模式、多模型对比、全景简报</li>
+          <li><b>两种接法</b>：支持 HTTP 的填 <code>/mcp</code>；只认 stdio 的用 <code>scripts/mcp-bridge.mjs</code></li>
+          <li><b>判断在服务端</b>：调用方换谁都不影响结论，因为规则不在模型里</li>
+          <li><b>不出网也能裁</b>：除多模型对比外，工具都不需要 Key</li>
+        </ul>
+        <div class="note"><b>边界写清楚了</b> — 只有 tools，没有 resources / prompts，也没有鉴权，默认只监听本机。</div>
+      </div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -490,11 +565,11 @@ footer a{color:var(--dim)}
     <div class="rv" style="text-align:center"><div class="eyebrow">VERIFIABLE</div><h2 class="h2" style="margin-top:10px">评委可以当场核实的事</h2><p class="sub">没有虚构的用户证言，只有拉下来就能复现的事实</p></div>
     <div class="facts rv">
       <div class="fact"><b>0</b><span>个必需的外部 API Key</span><code>OPENAI_API_KEY 留空即离线</code></div>
-      <div class="fact"><b>778</b><span>条测试 0 失败 · 776 通过 / 2 跳过</span><code>npm run test:all</code></div>
+      <div class="fact"><b>814</b><span>条测试 0 失败 · 812 通过 / 2 跳过</span><code>npm run test:all</code></div>
       <div class="fact"><b>11 + 4</b><span>位专家 + 套确定性透镜</span><code>engine/expertRegistry.mjs</code></div>
       <div class="fact"><b>MIT</b><span>完整开源，赛期从零开发</span><code>git log --reverse</code></div>
     </div>
-    <p class="fine rv">npm run test:all → 778 条（776 通过 / 2 跳过，0 失败）· npm run lint → 10 项 0 失败（1 项可选跳过）</p>
+    <p class="fine rv">npm run test:all → 814 条（812 通过 / 2 跳过，0 失败）· npm run lint → 10 项 0 失败（1 项可选跳过）</p>
   </div>
 </section>
 

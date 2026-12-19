@@ -1,6 +1,8 @@
 # 万象Matcher · 项目介绍页
 
-`https://mia03ther.github.io/wanxiang-matcher/` 的源码。纯静态单页：一个 `index.html` + 四张截图 + 二维码，无构建、无框架、无外部 CDN。
+`https://mia03ther.github.io/wanxiang-matcher/` 的源码。纯静态单页：一个 `index.html` + 截图 + 总管/专家形象图，无构建、无框架、无外部 CDN。
+
+版式与动效参考 aim-read.top（首屏逐字浮现、3D 倾斜应用窗口、双行走马灯、编号功能区配可交互演示、筛选卡片墙、左列表右答案的常见问题、滚动渐显）；文字、演示与数据全部是万象Matcher 自己的。
 
 ## 本地看
 
